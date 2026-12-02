@@ -565,6 +565,16 @@ class GraphOrchestrator:
         """
         print('\n[Orchestrator] 开始编排...')
 
+        if structure_file is None:
+            if not selected_mp_id:
+                return {"error": "Select a candidate structure or upload a CIF file.", "report": None}
+            if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", selected_mp_id):
+                return {"error": "Invalid Materials Project ID.", "report": None}
+            cpath = STRUCTURES_DIR / f'{selected_mp_id}.cif'
+            if not cpath.is_file():
+                return {"error": "CIF not found", "report": None}
+            structure_file = cpath.read_bytes()
+
         # 1. LLM 解析输入
         print('[1] 解析用户输入...')
         parsed = self.parse_input(user_input)
@@ -576,11 +586,6 @@ class GraphOrchestrator:
 
         # 2. 结构解析 + 晶系识别
         print('[2] 解析结构文件...')
-        if structure_file is None and selected_mp_id:
-            cpath = STRUCTURES_DIR / f'{selected_mp_id}.cif'
-            if not os.path.exists(cpath):
-                return {"error": "CIF not found", "report": None}
-            with open(cpath, "rb") as f: structure_file = f.read()
         structure, crystal_system, space_group = self.parse_structure(structure_file)
         if not formula:
             formula = structure.composition.reduced_formula

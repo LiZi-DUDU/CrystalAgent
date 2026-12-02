@@ -53,6 +53,19 @@ export DEEPSEEK_API_KEY=your_key
 The service listens on port 8004 by default. A CIF can be submitted to
 `POST /predict` with `user_input` and `structure_file` form fields.
 
+To enable chemical-formula search in the web interface, place the Materials
+Project CIFs in `data/structures/` (named by MP ID) and build the index before
+starting the service:
+
+```bash
+python scripts/build_formula_index.py
+```
+
+Enter the reduced formula (for example, `BaTiO3`), select a candidate,
+and submit the natural-language prediction request. API clients can use
+`POST /search_cif` with `formula`, then submit `user_input` and
+`selected_mp_id` to `POST /predict`.
+
 ## Deterministic checks
 
 The knowledge graph and packaged artifacts can be checked without an API key or

@@ -51,7 +51,7 @@ textarea:focus, input:focus { outline: none; border-color: #60a5fa; }
 .formula-row input { flex: 1; }
 .formula-row .btn-sm { flex-shrink: 0; }
 .candidate-list { margin-top: 8px; max-height: 150px; overflow-y: auto; }
-.candidate-item { padding: 8px 12px; border: 1px solid #334155; border-radius: 6px; margin-bottom: 4px; cursor: pointer; font-size: 12px; display: flex; justify-content: space-between; transition: .2s; }
+.candidate-item { width: 100%; background: transparent; padding: 8px 12px; border: 1px solid #334155; border-radius: 6px; margin-bottom: 4px; cursor: pointer; font-size: 12px; display: flex; justify-content: space-between; transition: .2s; }
 .candidate-item:hover { border-color: #60a5fa; background: #1e3a5f; }
 .candidate-item.selected { border-color: #2563eb; background: #1e3a5f; }
 .candidate-item .mp-id { color: #60a5fa; font-weight: 600; }
@@ -81,7 +81,6 @@ textarea:focus, input:focus { outline: none; border-color: #60a5fa; }
       <button class="btn-sm" onclick="searchFormula()">Search</button>
     </div>
     <div class="candidate-list" id="candidateList"></div>
-    <input type="hidden" id="selectedMpId">
 </div>
 <div class="divider">OR upload CIF</div>
 <div class="form-group">
@@ -120,46 +119,84 @@ textarea:focus, input:focus { outline: none; border-color: #60a5fa; }
 </div>
 <script>
 let selectedMpId = null;
+let formulaSearch = 0;
+const formulaInput = document.getElementById('formulaInput');
+const candidateList = document.getElementById('candidateList');
+
+formulaInput.addEventListener('input', () => {
+  formulaSearch++;
+  selectedMpId = null;
+  candidateList.replaceChildren();
+});
+
 async function searchFormula() {
-  const f = document.getElementById('formulaInput').value.trim();
+  const f = formulaInput.value.trim();
   if (!f) return;
-  const list = document.getElementById('candidateList');
-  list.innerHTML = `<span class="spinner"></span>`;
+  const searchId = ++formulaSearch;
+  selectedMpId = null;
+  candidateList.innerHTML = '<span class="spinner"></span>';
   try {
     const fd = new FormData(); fd.append('formula', f);
     const r = await fetch('/search_cif', { method:'POST', body:fd });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
     const d = await r.json();
-    if (!d.candidates || !d.candidates.length) { list.innerHTML = 'No results'; return; }
-    list.innerHTML = d.candidates.map(c => {
-      const sel = selectedMpId === c.mp_id ? ' selected' : '';
-      return `<div class="candidate-item${sel}" onclick="selectCandidate('${c.mp_id}')"><span class="mp-id">${c.mp_id}</span><span class="cs">${c.crystal_system} (#${c.space_group_number})</span></div>`;
-    }).join('');
-  } catch(e) { list.innerHTML = 'Error: ' + e; }
+    if (searchId !== formulaSearch) return;
+    candidateList.replaceChildren();
+    if (!d.candidates?.length) { candidateList.textContent = 'No results'; return; }
+    for (const candidate of d.candidates) {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'candidate-item';
+      const id = document.createElement('span');
+      id.className = 'mp-id';
+      id.textContent = candidate.mp_id;
+      const symmetry = document.createElement('span');
+      symmetry.className = 'cs';
+      symmetry.textContent = candidate.crystal_system + ' (#' + candidate.space_group_number + ')';
+      item.append(id, symmetry);
+      item.addEventListener('click', () => selectCandidate(candidate.mp_id, item));
+      candidateList.append(item);
+    }
+  } catch(e) {
+    if (searchId === formulaSearch) candidateList.textContent = 'Error: ' + e.message;
+  }
 }
-function selectCandidate(mpId) {
+function clearCandidateSelection() {
+  selectedMpId = null;
+  candidateList.querySelector('.selected')?.classList.remove('selected');
+}
+function selectCandidate(mpId, item) {
+  clearCandidateSelection();
   selectedMpId = mpId;
-  document.getElementById('selectedMpId').value = mpId;
-  document.getElementById('cifFile').value = '';
-  document.getElementById('dropzone').innerHTML = 'Click or drag .cif file here';
-  searchFormula();
+  item.classList.add('selected');
+  cifFile.value = '';
+  dropzone.textContent = 'Click or drag .cif file here';
 }
 
 // File upload UI
 const dropzone = document.getElementById('dropzone');
 const cifFile = document.getElementById('cifFile');
-cifFile.addEventListener('change', function() {
-  dropzone.innerHTML = 'Selected: <span class="name">' + (this.files[0]?.name || 'none') + '</span>';
-});
+function updateCifSelection() {
+  const file = cifFile.files[0];
+  if (file) clearCandidateSelection();
+  dropzone.textContent = file ? 'Selected: ' + file.name : 'Click or drag .cif file here';
+}
+cifFile.addEventListener('change', updateCifSelection);
 dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.style.borderColor='#60a5fa'; });
 dropzone.addEventListener('dragleave', () => { dropzone.style.borderColor=''; });
 dropzone.addEventListener('drop', e => {
   e.preventDefault(); dropzone.style.borderColor='';
-  if(e.dataTransfer.files.length){ cifFile.files = e.dataTransfer.files; dropzone.innerHTML = 'Selected: <span class="name">' + e.dataTransfer.files[0].name + '</span>'; }
+  if(e.dataTransfer.files.length){ cifFile.files = e.dataTransfer.files; updateCifSelection(); }
 });
 
 async function runPredict() {
   const btn = document.getElementById('predictBtn');
   const btnText = document.getElementById('btnText');
+  if (!cifFile.files[0] && !selectedMpId) {
+    document.getElementById('predictStatus').textContent = 'Select a candidate structure or upload a CIF file.';
+    document.getElementById('predictResult').style.display = 'none';
+    return;
+  }
   btn.disabled = true;
   btnText.innerHTML = '<span class="spinner"></span>Predicting...';
   document.getElementById('predictStatus').innerHTML = '';
@@ -168,6 +205,7 @@ async function runPredict() {
   const form = new FormData();
   form.append('user_input', document.getElementById('userInput').value);
   if(cifFile.files[0]) form.append('structure_file', cifFile.files[0]);
+  else form.append('selected_mp_id', selectedMpId);
 
   try {
     const r = await fetch('/predict', { method: 'POST', body: form });
