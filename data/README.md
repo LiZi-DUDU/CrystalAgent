@@ -12,8 +12,8 @@ reported router:
 
 Selected per-structure predictions, bootstrap source files, LLM4Mat-Bench
 end-to-end results and case-study traces used by the manuscript are committed.
-Their contents and scope are documented in `PAPER_RESULTS.md`. Rendered figures,
-plotting scripts and manuscripts remain excluded.
+Their contents and scope are documented in `PAPER_RESULTS.md`. For Figure 4 and Table S6a, the ordered evaluation labels are bundled in
+`routing_table/figure4_eval.json.gz`. See the [quick start](../README.md#reproduce-figure-4-and-table-s6a).
 
 The default branch does not contain the full Materials Project CIF library or
 the two split manifests. Put CIF files in `data/structures/`; the download script

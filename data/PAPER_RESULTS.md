@@ -1,8 +1,46 @@
 # Manuscript source results
 
 This manifest maps the committed machine-readable results to the analyses in
-the CrystalAgent manuscript. It excludes rendered figures, plotting code,
+the CrystalAgent manuscript. It excludes rendered figures,
 manuscript files and execution logs.
+
+## Figure 4 and Table S6a
+
+Run [the CPU entry point](../scripts/reproduce_strategies.py) as described
+in the [README](../README.md#reproduce-figure-4-and-table-s6a). It reimplements
+the analysis using the frozen inputs from release `0a8bf16a6154e8bc24d517c8ebc7bdfad4569419`.
+It does not retrain models or run inference.
+
+- `routing_table/figure4_eval.json.gz` preserves the order and four fields
+  (`id`, `crystal_system`, `formation_energy`, `band_gap`) of the 46,314 rows in
+  [the archived evaluation split](https://github.com/LiZi-DUDU/CrystalAgent/blob/8997aaf3cdf5f387e8d45dc70197becf08f49dc5/data/routing_table/eval_meta.json).
+  This compact copy removes the need to clone the historical CIF archive.
+- Join by material ID in evaluation order. Use the four direct formation-energy
+  files below. Convert SevenNet and MACE total energies to eV/atom by subtracting
+  the sum of atom counts times shared elemental references and dividing by atom
+  count. Use raw band gaps, including negative predictions. For each property
+  require a finite label and finite predictions from every model (six or four).
+- For each property and crystal system, the minimum construction MAE in
+  `routing_table/mae_matrix.json` selects the route. The fixed baselines are
+  SevenNet and CHGNet. As a check, each minimizes the system-count-weighted
+  average of the archived construction MAEs. These matrix entries have finite
+  precision. For the ensemble normalize `1 / max(MAE, 1e-6)` across the models
+  in each system and weight the individual predictions **before** computing
+  absolute errors. Overall MAEs average over structures.
+- Figure 4c resamples within systems, preserving counts and counting ties for
+  the minimum as agreement. Figure 4d and Table S6a resample pooled complete
+  cases with identical indices for all strategies. Each procedure starts a
+  fresh NumPy default_rng(20260815) per property and uses 10,000 replicates.
+  Differences are first minus second, computed before rounding. CIs are the
+  2.5th and 97.5th percentiles. The unadjusted two-sided empirical P is twice
+  the smaller tail proportion at zero, capped at one. A zero tail count is
+  displayed as <0.0002, a reporting convention rather than a probability bound.
+- After calculation the script checks counts, frozen routes, MAEs and paired
+  results against `routing_table/result.json`, and agreement against
+  `outputs/r1m4_heldout_stability_results.json`. Numerical tolerances for MAEs,
+  differences and CIs are 1e-12 absolute. A mismatch raises an error.
+  The original band-gap head used evaluation loss for training decisions.
+  These results are exploratory.
 
 ## Internal Materials Project evaluation
 
@@ -12,7 +50,7 @@ Files under `outputs/`:
 - `mae_matrix_corrected.json`: corrected per-system MAE matrix.
 - `mu_corrected.json`: elemental reference energies used for universal-potential
   formation-energy conversion.
-- `bg_eval_errors.json`: per-structure band-gap errors used in evaluation.
+- `bg_eval_errors.json`: raw band-gap predictions and labels used in evaluation.
 - `pred_megnet_eval.jsonl`, `pred_m3gnet_eval.jsonl`,
   `pred_alignn_eval.jsonl`, `pred_cgcnn_eval.jsonl`: direct-predictor
   formation-energy outputs on the evaluation split.
@@ -37,7 +75,7 @@ Files under `outputs/`:
 - `r1m4_audit_results.json`: auxiliary audit results.
 - `../figures/update_result_sevennet_baseline.py`: statistical update script
   that recomputes the SevenNet fixed-single formation-energy comparisons. It
-  does not render a figure; plotting scripts remain excluded.
+  is a historical maintenance script that changes result files. Skip it for reproduction.
 
 The compact aggregate files in `routing_table/mae_matrix.json` and
 `routing_table/result.json` are retained for runtime use and summary lookup.

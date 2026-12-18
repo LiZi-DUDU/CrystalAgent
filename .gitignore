@@ -48,3 +48,4 @@ plot_*.py
 *.pt
 !data/chgnet_finetune/model_108056.pt
 !cgcnn/pre_trained/*.pth.tar
+/results/figure4/
