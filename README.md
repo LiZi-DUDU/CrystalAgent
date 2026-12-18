@@ -11,6 +11,28 @@ are intentionally excluded. Selected machine-readable prediction and statistical
 results underlying the manuscript are included under `data/`; see
 `data/PAPER_RESULTS.md` for the file-level manifest.
 
+## Reproduce Figure 4 and Table S6a
+
+Use the [pinned paper analysis](https://github.com/LiZi-DUDU/CrystalAgent/tree/05e923c2225ab30af8c8be21d3e4642f342ac9ff#reproduce-figure-4-and-table-s6a)
+on the `reproducible-release` branch. The following commands create a separate
+checkout. Use a fresh Python 3.12 environment. No GPU, API key or CIF download
+is needed to recompute the results from the released per-structure predictions.
+
+```bash
+git clone --single-branch --branch reproducible-release https://github.com/LiZi-DUDU/CrystalAgent.git CrystalAgent-paper
+cd CrystalAgent-paper
+git checkout --detach 05e923c2225ab30af8c8be21d3e4642f342ac9ff
+python -m pip install -r requirements-figure4.txt
+python scripts/reproduce_strategies.py
+```
+
+The command verifies all 14 routes and five paired comparisons, then saves
+Figure 4 and CSV tables in `results/figure4/`. In router, fixed, ensemble order,
+expect 0.1034, 0.1275, 0.0914 eV/atom (46,187 formation-energy cases) and
+0.3765, 0.4001, 0.4345 eV (46,272 raw band-gap cases, exploratory).
+The fixed models are SevenNet and CHGNet, respectively. Ensemble weights use
+inverse construction MAE for each property and crystal system.
+
 ## Reproducibility scope
 
 The repository includes the source code and the small frozen artifacts required
@@ -82,7 +104,7 @@ To run model-level smoke tests after adding CIF files:
 python scripts/smoke_crystalagent_core_models.py
 ```
 
-## Rebuild and evaluate the router
+## Optional router rebuild and legacy demonstration
 
 1. Place the routing-construction and evaluation manifests at
    `data/routing_table/train_meta.json` and `eval_meta.json`.
@@ -99,11 +121,9 @@ python scripts/smoke_crystalagent_core_models.py
    python scripts/build_knowledge_graph.py
    ```
 
-4. Evaluate the three deployment strategies:
-
-   ```bash
-   python scripts/evaluate_system.py
-   ```
+4. The optional live demo `python scripts/evaluate_system.py` uses ALIGNN
+   and equal weights over available predictions. For Section 3.2, Figure 4
+   and Table S6a, use the pinned paper analysis above in a clean checkout.
 
 Generated metadata, predictions and logs are ignored by Git.
 
