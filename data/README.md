@@ -20,4 +20,4 @@ externally downloaded CIF files in `data/structures/` if running live structure
 inference (`download_structures.py` expects `train_meta.json` and `eval_meta.json`
 in `data/routing_table/`). Complete split manifests (`fit_labels.json.gz` and
 `figure4_eval.json.gz`, all verified as Materials Project `BY-C` / CC BY 4.0)
-are provided in the standalone manuscript release package; see `../DATA_SOURCES.md`.
+are provided on the `reproducible-release` branch (tagged `v1.0.0`); see `../DATA_SOURCES.md`.

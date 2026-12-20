@@ -91,7 +91,7 @@ The split contains 108,059 routing-construction structures and 46,314 evaluation
 structures with no overlapping Materials Project identifiers (all verified as
 Materials Project `BY-C` / CC BY 4.0 core entries). The complete split manifests
 and reference labels (`fit_labels.json.gz` and `figure4_eval.json.gz`) are
-provided in the manuscript release package; obtain crystal structures directly
+provided on the `reproducible-release` branch (tagged `v1.0.0`); obtain crystal structures directly
 from the Materials Project via `mp-api` or AWS Open Data (see `../DATA_SOURCES.md`).
 
 The original Materials Project database version and the random seed used to

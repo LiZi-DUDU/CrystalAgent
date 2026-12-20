@@ -11,27 +11,28 @@ are intentionally excluded. Selected machine-readable prediction and statistical
 results underlying the manuscript are included under `data/`; see
 `data/PAPER_RESULTS.md` for the file-level manifest.
 
-## Reproduce Figure 4 and Table S6a
+## Reproduce all manuscript figures and tables
 
-Use the [pinned paper analysis](https://github.com/LiZi-DUDU/CrystalAgent/tree/05e923c2225ab30af8c8be21d3e4642f342ac9ff#reproduce-figure-4-and-table-s6a)
-on the `reproducible-release` branch. The following commands create a separate
-checkout. Use a fresh Python 3.12 environment. No GPU, API key or CIF download
-is needed to recompute the results from the released per-structure predictions.
+All offline analysis inputs, complete 154,373-material split manifests
+(`data/revision/fit_labels.json.gz` and `data/routing_table/figure4_eval.json.gz`),
+input checksums (`PAPER_SHA256.txt`), and reproduction scripts are hosted on the
+[`reproducible-release`](https://github.com/LiZi-DUDU/CrystalAgent/tree/reproducible-release)
+branch (tagged `v1.0.0`). Use a fresh **Python 3.12** environment (required by
+`scipy==1.18.0` and prebuilt `matplotlib==3.9.0` wheels). No GPU, API key or CIF
+download is needed:
 
 ```bash
-git clone --single-branch --branch reproducible-release https://github.com/LiZi-DUDU/CrystalAgent.git CrystalAgent-paper
+git clone --depth 1 --single-branch --branch reproducible-release https://github.com/LiZi-DUDU/CrystalAgent.git CrystalAgent-paper
 cd CrystalAgent-paper
-git checkout --detach 05e923c2225ab30af8c8be21d3e4642f342ac9ff
-python -m pip install -r requirements-figure4.txt
-python scripts/reproduce_strategies.py
+python -m pip install -r requirements-paper.txt
+python -X utf8 scripts/reproduce_paper.py
 ```
 
-The command verifies all 14 routes and five paired comparisons, then saves
-Figure 4 and CSV tables in `results/figure4/`. In router, fixed, ensemble order,
-expect 0.1034, 0.1275, 0.0914 eV/atom (46,187 formation-energy cases) and
-0.3765, 0.4001, 0.4345 eV (46,272 raw band-gap cases, exploratory).
-The fixed models are SevenNet and CHGNet, respectively. Ensemble weights use
-inverse construction MAE for each property and crystal system.
+The driver verifies all 41 input files against `PAPER_SHA256.txt` and regenerates
+all manuscript figures and tables under `results/paper/` and `results/figure4/`.
+For Figure 4 and Table S6a alone (router, fixed, ensemble MAEs: 0.1034, 0.1275,
+0.0914 eV/atom on 46,187 formation-energy cases; 0.3765, 0.4001, 0.4345 eV on
+46,272 raw band-gap cases, exploratory), run `python scripts/reproduce_strategies.py`.
 
 ## Reproducibility scope
 
@@ -52,13 +53,20 @@ and `figure4_eval.json.gz`).
 The tested environment used Python 3.10.20, PyTorch 2.2.1, CUDA 12.4 and DGL
 2.5.0+cu124. Exact package versions are listed in `requirements.txt`.
 
-## Installation
+## Installation (live inference runtime, Python 3.10 + CUDA 12.4)
+
+The live inference stack (`requirements.txt`) targets **Python 3.10.20, PyTorch
+2.2.1, CUDA 12.4 and DGL 2.5.0+cu124**. Use Python 3.10 (do not install
+`requirements.txt` into the Python 3.12 offline analysis environment):
 
 ```bash
-git clone -b reproducible-release https://github.com/LiZi-DUDU/CrystalAgent.git
+git clone https://github.com/LiZi-DUDU/CrystalAgent.git
 cd CrystalAgent
-python -m venv .venv
+# Linux / macOS:
+python3.10 -m venv .venv
 source .venv/bin/activate
+# Or with Conda (Windows / Linux / macOS):
+# conda create -n crystalagent python=3.10 -y && conda activate crystalagent
 python -m pip install --upgrade pip
 # Install the DGL wheel matching your CUDA/CPU runtime first.
 python -m pip install -r requirements.txt
