@@ -10,10 +10,16 @@ See [DATA_SOURCES.md](DATA_SOURCES.md) for third-party data credits, licensing
 information and external file checksums. Bulk Materials Project CIF files are
 not redistributed in this repository.
 
-This default `main` branch (tagged `v1.0.0`) contains the complete offline analysis
-package needed to regenerate **every principal figure (Figures 1–10) and
-supplementary table (Tables S1–S15b)** in the manuscript, alongside the source
-code and small frozen artifacts for the CrystalAgent runtime. Keep the packaged
+This default `main` branch (tagged `v1.0.0`) is the **canonical reproducibility
+entry point** for the manuscript (the former historical CIF branch
+`archive/pre-clean-main-20261014` has been retired and is no longer a
+reproduction entry point). It contains the archived predictions, derived
+artifacts, complete split manifests, and offline analysis scripts needed to
+regenerate all analytical figures (Figures 2–6), numerical data exports for
+manually composed workflow illustrations (Figures 1 and 7–10), and supplementary
+tables (Tables S1–S15b) **without re-running model inference or requiring raw
+CIF files**, alongside the source code and small frozen artifacts for the
+CrystalAgent runtime. Keep the packaged
 input bytes unchanged; `PAPER_SHA256.txt` verifies every input file (`.gitattributes`
 marks `data/** -text` so line endings stay byte-identical across Windows, macOS
 and Linux). No model downloads, paid API calls, GPU or database credentials are
@@ -51,11 +57,11 @@ The dependency pins in `requirements-paper.txt` describe this **Python 3.12** of
 
 ## Materials Project split manifests and structure provenance
 
-All 154,373 study identifiers, crystal-system assignments and reference labels are packaged directly in this release: `data/revision/fit_labels.json.gz` contains the 108,059 routing-construction records and `data/routing_table/figure4_eval.json.gz` contains the 46,314 evaluation records. All figures and tables in the manuscript reproduce offline from these files and the archived outputs without requiring raw CIF files.
+All 154,373 study identifiers, crystal-system assignments and reference labels are committed directly in this canonical release (`main`, tag `v1.0.0`): `data/revision/fit_labels.json.gz` contains the 108,059 routing-construction records and `data/routing_table/figure4_eval.json.gz` contains the 46,314 evaluation records. The offline workflow regenerates the manuscript's analytical figures, summary tables and numerical figure exports from these archived artifacts without re-running model inference or requiring raw CIF files (Figures 1 and 7–10 use manual layout; structure visualization requires external CIFs).
 
-To respect the [Materials Project terms](https://materialsproject.org/about/terms) and avoid hosting a third-party mirror of the full structure collection, the 154,373 original CIF files are not redistributed in this package or on the project repository. All 154,373 main-split identifiers were verified to belong to the Materials Project core `BY-C` (CC BY 4.0) dataset (zero `BY-NC` GNoME entries). Users who wish to inspect crystal structures or repeat model inference from scratch can retrieve structures directly from the Materials Project via `mp-api` or [AWS Open Data](https://docs.materialsproject.org/downloading-data/aws-opendata) using the material IDs in `fit_labels.json.gz` and `figure4_eval.json.gz`.
+To respect the [Materials Project terms](https://materialsproject.org/about/terms) and avoid hosting a third-party mirror of the full structure collection, the former historical CIF branch (`archive/pre-clean-main-20261014`) has been retired and is no longer a reproduction entry point; the 154,373 original CIF files are not redistributed in this repository. All 154,373 main-split identifiers were verified against the public Materials Project `v2026-09-28` summary metadata (`builder_meta.license` and `builder_meta.batch_id`; see [DATA_SOURCES.md](DATA_SOURCES.md)) to belong exclusively to the core `BY-C` (CC BY 4.0) dataset (zero `BY-NC` GNoME entries).
 
-The original Materials Project retrieval date, database version and split seed were not recorded, and file timestamps cannot recover these fields. Use the packaged split manifests for exact replication of this paper; later seeds in the scripts govern separate revision analyses. For new studies, obtain current data directly from the Materials Project and cite the original source.
+The original Materials Project retrieval date, database version and split seed were not recorded, and file timestamps cannot recover these fields. Because Materials Project periodically updates aggregated structures and property labels across database versions, **from-scratch model inference** on newly retrieved structures cannot guarantee exact byte-level identity with the frozen study snapshot. Use the committed archived artifacts and split manifests on `main` (tag `v1.0.0`) for exact offline replication of this paper; later seeds in the scripts govern separate revision analyses. For structure visualization or new studies, retrieve current structures directly from the Materials Project via `mp-api` or [AWS Open Data](https://docs.materialsproject.org/downloading-data/aws-opendata) and cite the original source.
 
 ## Figure and table map
 
