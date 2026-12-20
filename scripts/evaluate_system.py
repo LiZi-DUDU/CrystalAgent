@@ -1,5 +1,6 @@
 """
-系统评估脚本
+Legacy equal-weight inference demonstration. For Figure 4 and Table S6a,
+run scripts/reproduce_strategies.py instead.
 对比：路由器 vs 单模型baseline vs 无路由集成baseline
 按晶系分层报告结果
 """
@@ -227,4 +228,5 @@ def main():
 
 
 if __name__ == '__main__':
+    print('Legacy ALIGNN / equal-weight demo. For Figure 4 use scripts/reproduce_strategies.py.')
     main()

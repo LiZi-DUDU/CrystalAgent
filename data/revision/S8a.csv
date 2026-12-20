@@ -1,0 +1,5 @@
+Method,Implementation,Runtime settings
+CrystalAgent,Project GraphOrchestrator with knowledge-graph schema 2.1. The LLM parsed requests and generated reports. The revised interface evaluated in Table S12 used a fixed report template. Property predictions were obtained through predefined crystal-system routes.,"Temperature not explicitly set; provider default not recorded. max_tokens = 256 for parsing and 1,000 for report generation."
+ChemCrow,Adapted ChemCrow 0.3.24 with LangChain 0.0.275 and rmrkl 0.0.3.,Temperature = 0; request timeout = 300 s; streaming disabled; maximum six ReAct iterations.
+ChatMOF,Adapted ChatMOF 0.2.2 with LangChain 0.0.235.,Temperature = 0; request timeout = 300 s; maximum eight ReAct iterations and 300 s execution time. Token limit not explicitly set.
+Direct DeepSeek,"A single chat-completion call from the benchmark script, without an agent framework.",Temperature not explicitly set; provider default not recorded. max_tokens = 32.
