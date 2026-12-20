@@ -42,8 +42,12 @@ own released checkpoints on first use. Materials Project structures and the
 LLM4Mat-Bench CSV must be obtained from their original providers under the
 corresponding terms.
 
-The complete historical CIF and split snapshot is retained on the public branch
-`archive/pre-clean-main-20261014`; it is not part of the default `main` checkout.
+Original source code and documentation are licensed under the [MIT License](LICENSE);
+third-party data credits and licensing terms are documented in [DATA_SOURCES.md](DATA_SOURCES.md).
+The 154,373 Materials Project CIF files are not hosted on this repository; retrieve crystal
+structures directly from the Materials Project (via `mp-api` or AWS Open Data) using the
+retained `BY-C` (CC BY 4.0) material IDs in the manuscript release package (`fit_labels.json.gz`
+and `figure4_eval.json.gz`).
 
 The tested environment used Python 3.10.20, PyTorch 2.2.1, CUDA 12.4 and DGL
 2.5.0+cu124. Exact package versions are listed in `requirements.txt`.

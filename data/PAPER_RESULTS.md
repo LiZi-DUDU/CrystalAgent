@@ -71,23 +71,28 @@ the corresponding JSONL and summary files.
 
 ## Case studies
 
-Files under `case_studies/` include the released execution traces and supplied
-structures used for the manuscript examples:
+Files under `case_studies/` include the released execution traces used for the
+manuscript examples:
 
 - `case_study_summary.json`;
 - `route_switch_lifepo4.json`;
 - `external_mosi2n4.json`;
-- `edge_negative_gap_prussian_blue.json`;
-- `structures/MoSi2N4-AA.cif`, `MoSi2N4-AB.cif` and
-  `MoSi2N4-AC.cif`.
+- `edge_negative_gap_prussian_blue.json`.
 
-## Split and structure snapshot
+The external `MoSi2N4-AA.cif`, `MoSi2N4-AB.cif` and `MoSi2N4-AC.cif` files are
+omitted because a redistribution license could not be verified; obtain them from
+the original authors' Supplementary Information III (DOI 10.1002/pssr.202200007)
+and see `../DATA_SOURCES.md` for SHA-256 checksums.
 
-The default branch omits `train_meta.json`, `eval_meta.json` and the 154,373 CIF
-files. The byte-identical historical snapshot is on the public branch
-`archive/pre-clean-main-20261014`. The split contains 108,059 routing-
-construction structures and 46,314 evaluation structures with no overlapping
-Materials Project identifiers.
+## Split manifests and structure provenance
+
+This repository does not redistribute the 154,373 Materials Project CIF files.
+The split contains 108,059 routing-construction structures and 46,314 evaluation
+structures with no overlapping Materials Project identifiers (all verified as
+Materials Project `BY-C` / CC BY 4.0 core entries). The complete split manifests
+and reference labels (`fit_labels.json.gz` and `figure4_eval.json.gz`) are
+provided in the manuscript release package; obtain crystal structures directly
+from the Materials Project via `mp-api` or AWS Open Data (see `../DATA_SOURCES.md`).
 
 The original Materials Project database version and the random seed used to
 create the 70:30 split were not recorded. File modification times must not be

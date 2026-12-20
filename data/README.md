@@ -15,8 +15,9 @@ end-to-end results and case-study traces used by the manuscript are committed.
 Their contents and scope are documented in `PAPER_RESULTS.md`. Rendered figures,
 plotting scripts and manuscripts remain excluded.
 
-The default branch does not contain the full Materials Project CIF library or
-the two split manifests. Put CIF files in `data/structures/`; the download script
-expects `train_meta.json` and `eval_meta.json` in `data/routing_table/`. The
-historical complete snapshot is available on the public branch
-`archive/pre-clean-main-20261014`.
+This repository does not host the 154,373 Materials Project CIF files. Put
+externally downloaded CIF files in `data/structures/` if running live structure
+inference (`download_structures.py` expects `train_meta.json` and `eval_meta.json`
+in `data/routing_table/`). Complete split manifests (`fit_labels.json.gz` and
+`figure4_eval.json.gz`, all verified as Materials Project `BY-C` / CC BY 4.0)
+are provided in the standalone manuscript release package; see `../DATA_SOURCES.md`.
