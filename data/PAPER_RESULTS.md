@@ -13,8 +13,8 @@ It does not retrain models or run inference.
 
 - `routing_table/figure4_eval.json.gz` preserves the order and four fields
   (`id`, `crystal_system`, `formation_energy`, `band_gap`) of the 46,314 rows in
-  [the archived evaluation split](https://github.com/LiZi-DUDU/CrystalAgent/blob/8997aaf3cdf5f387e8d45dc70197becf08f49dc5/data/routing_table/eval_meta.json).
-  This compact copy removes the need to clone the historical CIF archive.
+  the evaluation split (`eval_meta.json`). This compact copy removes any need
+  for bulk CIF files during offline evaluation.
 - Join by material ID in evaluation order. Use the four direct formation-energy
   files below. Convert SevenNet and MACE total energies to eV/atom by subtracting
   the sum of atom counts times shared elemental references and dividing by atom
@@ -109,23 +109,28 @@ the corresponding JSONL and summary files.
 
 ## Case studies
 
-Files under `case_studies/` include the released execution traces and supplied
-structures used for the manuscript examples:
+Files under `case_studies/` include the released execution traces used for the
+manuscript examples:
 
 - `case_study_summary.json`;
 - `route_switch_lifepo4.json`;
 - `external_mosi2n4.json`;
-- `edge_negative_gap_prussian_blue.json`;
-- `structures/MoSi2N4-AA.cif`, `MoSi2N4-AB.cif` and
-  `MoSi2N4-AC.cif`.
+- `edge_negative_gap_prussian_blue.json`.
 
-## Split and structure snapshot
+The external `MoSi2N4-AA.cif`, `MoSi2N4-AB.cif` and `MoSi2N4-AC.cif` files are
+omitted because a redistribution license could not be verified; obtain them from
+the original authors' Supplementary Information III (DOI 10.1002/pssr.202200007)
+and see `../DATA_SOURCES.md` for SHA-256 checksums.
 
-The default branch omits `train_meta.json`, `eval_meta.json` and the 154,373 CIF
-files. The byte-identical historical snapshot is on the public branch
-`archive/pre-clean-main-20261014`. The split contains 108,059 routing-
-construction structures and 46,314 evaluation structures with no overlapping
-Materials Project identifiers.
+## Split manifests and structure provenance
+
+This repository does not redistribute the 154,373 Materials Project CIF files.
+The split contains 108,059 routing-construction structures and 46,314 evaluation
+structures with no overlapping Materials Project identifiers (all verified as
+Materials Project `BY-C` / CC BY 4.0 core entries). The complete split manifests
+and reference labels (`fit_labels.json.gz` and `figure4_eval.json.gz`) are
+provided in the manuscript release package; obtain crystal structures directly
+from the Materials Project via `mp-api` or AWS Open Data (see `../DATA_SOURCES.md`).
 
 The original Materials Project database version and the random seed used to
 create the 70:30 split were not recorded. File modification times must not be
