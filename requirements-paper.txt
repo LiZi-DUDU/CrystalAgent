@@ -1,0 +1,4 @@
+-r requirements-figure4.txt
+scipy==1.18.0
+pymatgen==2026.5.4
+pymatgen-core==2026.7.16

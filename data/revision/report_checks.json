@@ -1,0 +1,14 @@
+{
+  "form": {
+    "prediction_reports": 41,
+    "prediction_reports_exact": 41,
+    "reports_with_warnings": 12,
+    "reports_with_warnings_exact": 12
+  },
+  "llm": {
+    "prediction_reports": 41,
+    "prediction_reports_exact": 41,
+    "reports_with_warnings": 12,
+    "reports_with_warnings_exact": 12
+  }
+}

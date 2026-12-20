@@ -4,6 +4,15 @@ This manifest maps the committed machine-readable results to the analyses in
 the CrystalAgent manuscript. It excludes rendered figures,
 manuscript files and execution logs.
 
+## Full offline paper reproduction
+
+Run `python -X utf8 scripts/reproduce_paper.py` from the repository root (Python
+3.12, `requirements-paper.txt`; see `../README.md`). The driver verifies all 41
+input files against `../PAPER_SHA256.txt` and regenerates Figures 2–6, Figure
+1/7–10 data exports, and Tables S1–S15b under `results/paper/` and
+`results/figure4/`. All revision inputs live under `revision/`, including the
+108,059 routing-construction split manifest (`revision/fit_labels.json.gz`).
+
 ## Figure 4 and Table S6a
 
 Run [the CPU entry point](../scripts/reproduce_strategies.py) as described
@@ -128,9 +137,10 @@ This repository does not redistribute the 154,373 Materials Project CIF files.
 The split contains 108,059 routing-construction structures and 46,314 evaluation
 structures with no overlapping Materials Project identifiers (all verified as
 Materials Project `BY-C` / CC BY 4.0 core entries). The complete split manifests
-and reference labels (`fit_labels.json.gz` and `figure4_eval.json.gz`) are
-provided in the manuscript release package; obtain crystal structures directly
-from the Materials Project via `mp-api` or AWS Open Data (see `../DATA_SOURCES.md`).
+and reference labels are committed directly on this branch
+(`revision/fit_labels.json.gz` and `routing_table/figure4_eval.json.gz`); obtain
+crystal structures directly from the Materials Project via `mp-api` or AWS Open
+Data (see `../DATA_SOURCES.md`).
 
 The original Materials Project database version and the random seed used to
 create the 70:30 split were not recorded. File modification times must not be

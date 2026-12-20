@@ -1,0 +1,11 @@
+Model (Package),Task,Checkpoint,Training dataset,Output (Unit),Post-processing,Excluded
+MEGNet (matgl 1.1.2),Formation,MEGNet-Eform-MP-2018.6.1,MP 2018.6.1 (formation),Formation energy per atom (eV/atom),None,"324 / 108,059†"
+MEGNet (matgl 1.1.2),Band gap,MEGNet-BandGap-mfi-MP-2019.4.1,MP 2019.4.1 (band gaps),Band gap (eV),None,"37 / 108,059†"
+M3GNet (matgl 1.1.2),Formation,M3GNet-Eform-MP-2018.6.1,MP 2018.6.1 (formation),Formation energy per atom (eV/atom),None,0
+ALIGNN (alignn 2026.5.20),Formation,jv_formation_energy_peratom_alignn,JARVIS-DFT 2021 (~55k),Formation energy per atom (eV/atom),None,0
+ALIGNN (alignn 2026.5.20),Band gap,jv_optb88vdw_bandgap_alignn,JARVIS-DFT (OptB88vdW),Band gap (eV),None,"3 / 108,059†"
+CGCNN (PyTorch 2.2.1),Formation,formation-energy-per-atom.pth.tar,MP 2018-era snapshot,Formation energy per atom (eV/atom),De-norm (mean/std),0
+CGCNN (PyTorch 2.2.1),Band gap,band-gap.pth.tar,MP 2018-era snapshot,Band gap (eV),De-norm (mean/std),"3 / 108,059†"
+SevenNet (sevenn 0.10.4),Formation,SevenNet-0 ('7net-0'),MPtrj,Total energy (eV),Eform = (Etot - Σ n_i·μ_i) / N (note e),0
+MACE-MP-0 (mace-torch 0.3.5),Formation,2023-12-03-mace-128-L1_epoch-199.model,MPtrj,Total energy (eV),Same ref. correction as SevenNet (note e),0
+CHGNet (chgnet 0.4.2),Band gap,chgnet_0.3.0 backbone + trained MLP head,MPtrj (backbone); routing-construction split (head),Band gap (eV),Inverse label standardization,"140 / 108,059‡; evaluation exclusions: see note d "

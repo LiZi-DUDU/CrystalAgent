@@ -1,0 +1,5 @@
+Method,Input,Available tools,Retry settings
+CrystalAgent,Prompt A + selected structure CIF,"CIF parsing, symmetry identification, knowledge-graph routing, GNN prediction and output validation","Up to two attempts each for request parsing and report generation, separated by 2 s. No retry for structure parsing, routing or inference."
+ChemCrow,Prompt B with CIF content,Offline RDKit tools: SMILES2Weight and FunctionalGroups,No evaluation-script retry; parser errors handled by the framework.
+ChatMOF,Prompt B with CIF content,Python REPL and unit converter,No evaluation-script retry; API client max_retries = 2; parser errors handled by the framework.
+Direct DeepSeek,Prompt B with CIF content,None,One API call; no application-level retry.
